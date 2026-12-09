@@ -7,10 +7,10 @@ complete: false
 ### Summary
 Cycle detection algorithms
 
-|                                                     | Description                              | Time Complexity |
-| --------------------------------------------------- | ---------------------------------------- | --------------- |
-| [tortoise-and-hare](#Tortoise-and-Hare Algorithm) | slow and fast pointers                   | $O(n)$          |
-| [DFS cycle detection](/labyrinth/notes/cs/cs2040s/DFS#^ba4cca)                | vertex is explored but not fully visited | $O(n)$          |
+|                                                                    | Description                              | Time Complexity |
+| ------------------------------------------------------------------ | ---------------------------------------- | --------------- |
+| [tortoise-and-hare](/labyrinth/notes/cs/cs341/cycle_detection#Tortoise-and-Hare_Algorithm) | slow and fast pointers                   | $O(n)$          |
+| [DFS cycle detection](/labyrinth/notes/cs/cs2040s/DFS#^ba4cca)                               | vertex is explored but not fully visited | $O(n)$          |
 
 
 ### Concept
