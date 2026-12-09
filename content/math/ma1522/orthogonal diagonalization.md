@@ -1,11 +1,11 @@
 ---
 tags:
-- ma1522/chapter6
-- math/linear_algebra
+  - ma1522/chapter6
+  - math/linear_algebra
 complete: false
 prev: /labyrinth/notes/math/ma1522/diagonalization
 next: /labyrinth/notes/math/ma1522/markov_chains
-
+succ: "[orthogonal diagonalization II](/labyrinth/notes/math/math235/orthogonal_diagonalization_II)"
 ---
 ### Summary
 Spectral theorem, [symmetry](/labyrinth/notes/math/ma1522/matrix_transpose#^e47d16)

@@ -6,6 +6,7 @@ complete: false
 ---
 ### Concept
 #### Complex conjugate
+
 - reflected across the real axis
 - flip the imaginary component
 

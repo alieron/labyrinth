@@ -2,7 +2,7 @@
 tags:
   - co485/chapter3
   - math/elliptic_curves
-  - cryptography
+  - math/cryptography
   - to_review
 complete: false
 prev: /labyrinth/notes/math/co485/elliptic_curves

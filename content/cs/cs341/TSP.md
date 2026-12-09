@@ -5,7 +5,7 @@ tags:
   - cs/graph_algorithms
 complete: false
 prev: /labyrinth/notes/cs/cs341/APSP
-next: /labyrinth/notes/cs/cs341/max_flow
+next: /labyrinth/notes/cs/cs341/max_flow_&_min_cut
 
 ---
 ### Concept

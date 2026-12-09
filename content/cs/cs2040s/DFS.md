@@ -143,7 +143,7 @@ for (int i = 0; i < visited.length(); i++)
 		dfs(i); // if there are any vertices not connected to the first vertex, this will find and call DFS on them
 ```
 
-Cycle detection
+Cycle detection ^ba4cca
 - **tree edge** - essential edge in the DFS spanning tree
 - **back edge** - an edge to a node that has been visited, forming a cycle
 - **forward edge** - an extra edge to an node that has been fully visited, therefore no cycle

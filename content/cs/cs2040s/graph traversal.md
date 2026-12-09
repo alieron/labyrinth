@@ -17,7 +17,7 @@ Graph traversal problems
 | Reachability test    | check if target was visited                                            | check if target was visited                                            |
 | Traversal path       | preorder add to predecessor array, backtrack through predecessor array | preorder add to predecessor array, backtrack through predecessor array |
 | Connected components | run until all are visited                                              | run until all are visited                                              |
-| Cycle detection      | if node is explored but not fully visited                              | -                                                                      |
+| [cycle detection](/labyrinth/notes/cs/cs341/cycle_detection)  | if node is explored but not fully visited                              | -                                                                      |
 | Bipartite check      | check alternating neighbours                                           | check alternating neighbours                                           |
 | Topological sort     | postorder append to array                                              | Kahn's algorithm                                                       |
 ### Concept

@@ -3,7 +3,6 @@ tags:
   - math235/chapter4
   - math/linear_algebra
   - math/analysis
-  - to_review
 complete: false
 prev: /labyrinth/notes/math/math235/diagonalization_II
 pred: "[dot product](/labyrinth/notes/math/ma1301/dot_product)"

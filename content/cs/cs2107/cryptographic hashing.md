@@ -5,7 +5,7 @@ tags:
 complete: true
 prev: /labyrinth/notes/cs/cs2107/textbook_RSA
 next: /labyrinth/notes/cs/cs2107/PKI
-
+succ: "[hash function](/labyrinth/notes/math/co485/hash_function)"
 ---
 ### Summary
 Types of hashes
