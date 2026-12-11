@@ -8,7 +8,7 @@ next: /labyrinth/notes/math/ma1522/QR_factorization
 
 ---
 ### Summary
-Gram-Schmidt orthogonalization
+Gram-Schmidt orthogonalization ^e84898
 - convert a basis into an orthogonal/orthonormal basis
 $$
 \begin{gather*}

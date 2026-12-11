@@ -162,7 +162,7 @@ $$
 
 #### Changing coordinates of transformations
 $$
-_{\mathcal{B}}[L]_{\mathcal{B}} = [L]_{\mathcal{B}} = 
+_{\mathcal{B}}[L]_{\mathcal{B}} = [L]_{\mathcal{B}}
 $$
 
 $$

@@ -33,7 +33,7 @@ p,q \in \mathcal{P}_{n}(\mathbb{R}) \\
 $$
 
 Standard inner product on $M_{m\times n}(\mathbb{C})$
-- Fronbenius inner product
+- Fronbenius inner product ^9b6bf6
 
 $$
 \begin{gather*}

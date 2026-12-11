@@ -22,7 +22,7 @@ $$
 \\
 2) && \text{Multiplication:} &&& (AB)^* = B^*A^* \\
 \\
-3) && \text{Self-Adjoint:} &&& (A^*)^* = A \\
+3) && \text{Idempotent:} &&& (A^*)^* = A \\
 \\
 4) && \text{Scalar-Multiplcation:} &&& \forall \alpha \in \mathbb{F}, \ (\alpha A)^* = \overline{\alpha} A^*
 \end{align*}
@@ -81,6 +81,8 @@ Multiplication with adjoint
 $$
 P^\ast P = \begin{bmatrix}& \overline{\vec{v}_1^T} & \\ & \vdots & \\ & \overline{\vec{v}_n^T} & \end{bmatrix} \begin{bmatrix}& & \\ \vec{v}_1 & \cdots & \vec{v}_n \\ & & \end{bmatrix} = \begin{bmatrix}\left\langle \vec{v}_1, \vec{v}_1\right\rangle & \cdots & \left\langle \vec{v}_n, \vec{v}_1\right\rangle \\ \vdots & \ddots & \vdots \\ \left\langle \vec{v}_1, \vec{v}_n\right\rangle & \cdots & \left\langle \vec{v}_n, \vec{v}_n\right\rangle \end{bmatrix}
 $$
+
+
 
 ### Application
 Conjugate transpose

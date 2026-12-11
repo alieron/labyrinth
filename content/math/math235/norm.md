@@ -120,3 +120,30 @@ $$
 \operatorname{dist}(\vec{v},\vec{w}) = \operatorname{dist}(\vec{w},\vec{v})
 $$
 
+#### Normalization
+$$
+\widehat{v}=\frac{\vec{v}}{\left\lVert \vec{v} \right\rVert}
+$$
+
+Normalized vector is a unit vector
+$$
+\begin{align*}
+&\text{Claim: }\left\lVert \hat{v} \right\rVert = 1 \\
+\\
+&\quad \begin{aligned}[t]
+\hat{v} &= \begin{bmatrix}
+\dfrac{v_{1}}{\left\lVert \vec{v} \right\rVert} \\
+\vdots \\
+\dfrac{v_{n}}{\left\lVert \vec{v} \right\rVert}
+\end{bmatrix}
+\end{aligned} \\
+&\quad \begin{aligned}[t]
+\\
+\left\lVert \hat{v} \right\rVert &= \sqrt{\left(\frac{v_{1}}{\left\lVert \vec{v} \right\rVert}\right)^{2}+\left(\frac{v_{2}}{\left\lVert \vec{v} \right\rVert}\right)^{2}+\dots +\left(\frac{v_{n}}{\left\lVert \vec{v} \right\rVert}\right)^{2}} \\
+&= \sqrt{ \frac{v_{1}^{2} + v_{2}^{2} + \dots + v_{n}^{2}}{\left\lVert \vec{v} \right\rVert^{2}} } \\
+&= \sqrt{ \frac{\left\lVert \vec{v} \right\rVert^{2}}{\left\lVert \vec{v} \right\rVert^{2}} } \\
+&= \sqrt{ 1 } = 1
+\end{aligned} \\
+&& \square
+\end{align*}
+$$
