@@ -10,6 +10,8 @@ pred: "[diagonalization](/labyrinth/notes/math/ma1522/diagonalization)"
 ### Summary
 Recognising eigenvalues
 
+flawed need to change
+
 | Situation                     | Conclusion                           |
 | ----------------------------- | ------------------------------------ |
 | Triangular matrix             | Eigenvalues are the diagonal entries |

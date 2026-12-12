@@ -100,8 +100,6 @@ $$
 \end{align*}
 $$
 
-
-
 #### Cauchy-Schwarz Inequality
 - (Theorem 4.2.5)
 

@@ -27,6 +27,7 @@ $$
 $$
 
 Properties of normal matrices
+TODO
 $$
 \begin{align*}
 1) && \text{:} &&& \left\lVert A\vec{x} \right\rVert = \left\lVert A^*\vec{x} \right\rVert \\

@@ -32,11 +32,19 @@ A &= U_r\Sigma_r V_r^* \\
 \end{align*}
 $$
 
-Outerproduct
+#### Outer product
 $$
 \vec{v}\vec{w}^*
 $$
 
+Outer product has rank at most 1
+$$
+\vec{v},\vec{w}\neq \vec{0}\implies\vec{v}\vec{w}^* = \begin{bmatrix}
+\overline{w_{1}}\vec{v} & \overline{w_{2}}\vec{v} & \dots & \overline{w_{n}}\vec{v}
+\end{bmatrix} \\
+\\
+\operatorname{Range}(\vec{v}\vec{w}^*) = \operatorname{span}\{ \vec{v} \}
+$$
 
 ### Application
 Compact SVD
