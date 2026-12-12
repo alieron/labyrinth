@@ -31,7 +31,11 @@ export function createMathjaxRenderer() {
     unregister() {
       mathjax.handlers.unregister(handler);
     },
-    renderTexToHast(latex, display = false) {
+    renderTexToHast(latex: string, display = false) {
+      // Bare display math needs rows, but AMS display environments cannot be nested in gather*.
+      if (display && !/\\begin\s*\{(?:align(?:at)?|flalign|gather|multline|equation|eqnarray)\*?\}/.test(latex)) {
+        latex = `\\begin{gather*}\n${latex}\n\\end{gather*}`;
+      }
       // convert LaTeX to HAST
       const node = document.convert(latex, { display }) as LiteElement;
       return fromLiteElement(node);
