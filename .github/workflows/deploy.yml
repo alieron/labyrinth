@@ -21,10 +21,21 @@ jobs:
         run: |
           ls -R content
 
+      - name: Cache Astro build artifacts
+        uses: actions/cache@v6
+        with:
+          path: node_modules/.astro
+          key: astro-render-${{ runner.os }}-${{ hashFiles('src/**', 'astro.config.*', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json') }}-${{ github.sha }}
+          # Reuse note-only builds, never artifacts from different rendering code.
+          restore-keys: |
+            astro-render-${{ runner.os }}-${{ hashFiles('src/**', 'astro.config.*', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json') }}-
+
       - name: Install, build, and upload your site
         uses: withastro/action@v6
         with:
           node-version: 22
+          # The default cache fallback can restore artifacts from older rendering code.
+          cache: false
 
   deploy:
     needs: build
