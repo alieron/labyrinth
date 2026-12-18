@@ -24,4 +24,4 @@ The bound $U$ must be valid; an unnecessarily large big-$M$ weakens the relaxati
 
 
 ### Application
-Use integer variables only when divisibility matters. Logical conditions are handled by [binary modeling](#); later, [integer hulls and meyers theorem](/labyrinth/notes/math/co250/integer_hulls_and_meyers_theorem) explains the relation to LP.
+Use integer variables only when divisibility matters. Logical conditions are handled by [binary modeling](#); later, [convex hulls](/labyrinth/notes/math/co250/convex_hulls) explains the relation to LP.

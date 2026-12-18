@@ -39,7 +39,7 @@ A linear program (LP) has:
 
 A compact form is
 
-$$\min\{c^Tx:Ax\le b\}.$$
+$$\min\{c^Tx:Ax\le b\}$$
 
 Rules for an LP formulation:
 

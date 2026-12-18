@@ -2,11 +2,10 @@
 tags:
   - co250/chapter3
   - math/optimization
-  - to_review
 complete: false
 pred: "[shortest path IP](/labyrinth/notes/math/co250/shortest_path_IP)"
-prev: /labyrinth/notes/math/co250/weak_duality
-next: /labyrinth/notes/math/co250/strong_duality
+prev: /labyrinth/notes/math/co250/convexity
+next: /labyrinth/notes/math/co250/weak_duality
 
 ---
 ### Concept
@@ -48,9 +47,12 @@ next: /labyrinth/notes/math/co250/strong_duality
 
 
 #### Width assignment
-- values assigned to s,t-cuts
-- minimum "toll" to cross a boundary defined by an s,t-cut
+- values assigned to [s-t cuts](/labyrinth/notes/math/co250/s-t_cuts)
+- minimum "toll" to cross a boundary defined by an s-t cut
 
+$$
+\sum_{U: e \in\delta(U)} y_{U}
+$$
 
 Slack
 - leftover cost if an edge were to be relaxed by the width assignment 
@@ -889,7 +891,7 @@ $$
   \right)
   & x \ge \mathbb{1}
 \end{array} \\[10pt]
-& x \ge \mathbb{0},\quad \cancel{ x\text{ integer} }
+& x \ge 0,\quad \cancel{ x\text{ integer} }
 \end{array}\tag P
 $$
 > we can relax the integrality constraints without changing the optimal values for this IP
@@ -902,7 +904,7 @@ $$
 & \hspace{20pt} \\
 \text{s.t.} &
 \begin{array}{l} \phantom{sa} \\ sa \\ sb \\ ab \\ at \\ bt \end{array} \begin{array} {r} \begin{array} {c} \phantom{\text{ }} \end{array} \\ \left( \begin{array} \phantom{\text{ }} \\ \phantom{\text{ }} \\ \phantom{\text{ }} \\ \phantom{\text{ }} \\ \phantom{\text{ }} \end{array} \right. \end{array} \begin{array} {c} \{s\}\phantom{\text{ }} \\ 1 \\ 1 \\ 0 \\ 0 \\ 0 \end{array} \begin{array} {c} \phantom{\text{ }}\{s,a\}\phantom{\text{ }} \\ 0 \\ 1 \\ 1 \\ 1 \\ 0 \end{array} \begin{array} {c} \phantom{\text{ }}\{s,b\}\phantom{\text{ }} \\ 1 \\ 0 \\ 1 \\ 0 \\ 1 \end{array} \begin{array} {c} \phantom{\text{ }}\{s,a,b\} \\ 0 \\ 0 \\ 0 \\ 1 \\ 1 \end{array} \begin{array} {l} \begin{array} {c} \phantom{\text{ }} \end{array} \\ \left. \begin{array} {l} \phantom{\text{ }} \\ \phantom{\text{ }} \\ \phantom{\text{ }} \\ \phantom{\text{ }} \\ \phantom{\text{ }} \end{array} \right) y \leq \left(\begin{array} {c} 3 \\ 4 \\ 1 \\ 2 \\ 2 \end{array}\right)\end{array} \\[10pt]
-& y \ge \mathbb{0}
+& y \ge 0
 \end{array}\tag D
 \end{gather*}
 $$

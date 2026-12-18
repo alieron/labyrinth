@@ -66,7 +66,7 @@ $$
 \end{gather*}
 $$
 
-Gradient
+Gradient ^103564
 - [vector-valued functions](/labyrinth/notes/math/ma1521/vector-valued_functions)
 
 $$

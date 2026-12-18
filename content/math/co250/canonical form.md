@@ -4,18 +4,61 @@ tags:
   - math/optimization
   - lang/octave
 complete: false
-prev: /labyrinth/notes/math/co250/standard_equality_form
 next: /labyrinth/notes/math/co250/simplex_algorithm
+prev: /labyrinth/notes/math/co250/standard_equality_form
 
 ---
+### Summary
+[SEF](/labyrinth/notes/math/co250/standard_equality_form) to canonical form
+$$
+\begin{gather*}
+\begin{array}{cc}
+\text{SEF} & \text{Canonical} \\
+\max\left\{c^Tx:Ax=b,x\ge0\right\} & \max\left\{\bar{c}^{T}x+\bar{z}:\bar{A}x=\bar{b}, \ x\geq 0 \right\}
+\end{array} \\
+\\
+\bar{A} = A_{B}^{-1}A \\
+\\
+\bar{b} = A_{B}^{-1}b \\
+\\
+y=(A_B^T)^{-1}c_B \\
+\\
+\bar{c}_{B}^{T} = c^T - y^TA \\
+\\
+\bar{z} = y^Tb
+\end{gather*}
+$$
+
+Row reduction as canonical form conversion
+$$
+\left(
+\begin{array}{c|c|c|c}
+1&-c_B^T&-c_N^T&0\\ \hline
+0&A_B&A_N&b
+\end{array}
+\right)
+\xrightarrow{\mathrm{RREF}}
+\left(
+\begin{array}{c|c|c|c}
+1&0^T&-\bar c_N^T&\bar z\\ \hline
+0&I&\bar A_N&\bar b
+\end{array}
+\right)
+$$
+
 ### Concept
 #### Basis
-- similar to the traditional definition in linear algebra
+- a linearly independent square matrix
+- same as traditional definition in linear algebra
 
 $$
 B\text{ is a basis} \iff A_{B}\text{ is square}\land A_{B}\text{ is non-singluar}
 $$
 > a non-singular matrix is one with [independent](/labyrinth/notes/math/ma1522/linear_independence) columns
+
+$$
+A_{m\times n}\text{ has at most }\binom{n}{m}\text{ bases}
+$$
 
 Basic variables
 - basic variables are the ones corresponding to the independent columns
@@ -62,46 +105,116 @@ B\text{ is a basis} &\implies A_{B}\text{ is non-singular} \\
 \therefore x_{B} = A_{B}^{-1}b
 \end{gather*}
 $$
+> essentially [inverse of square matrices](/labyrinth/notes/math/ma1522/inverse_of_square_matrices)
 
 #### Canonical form
-- choose basic variables that form an identity matrix, so they can be expressed in terms of non-basic variables
-- 
+- every LP has a canonical form
+- choose basic variables that form an identity matrix, basic solution is visible at a glance(might not be feasible)
 
 $$
 \begin{align*}
-& \text{(P): }\max\left\{c^{T}x:Ax=b,x\geq {\large\unicode{x1D7D8}} \right\} \\
+& P: \ \max\left\{\bar{c}^{T}x+\bar{z}:\bar{A}x=\bar{b}, \ x\geq 0 \right\} \\
 \\
-& \text{(P) is in canonical form for }B \iff \\
+& P\text{ is in canonical form for }B \iff \\
 \\
-1) & \quad A_{B} = I \\
-2) & \quad c_{j} = 0, \ \forall j \in B
+1) & \quad \bar{A}_{B} = I \\
+2) & \quad \bar{c}_{B} = 0
 \end{align*}
 $$
+> objective function is free from basic variables, so we can see how the objective function would change independent of them
 
-Every linear program has a canonical form
-- feasible solutions have the same objective value
 
 Converting to canonical form
-1. make the desired basis submatrix an identity
+1. make basic submatrix an identity
 
 $$
 \begin{gather*}
-Ax = b \quad \Longrightarrow \quad A'x = b', \quad A'_{B} = I \\
+Ax = b \quad \Longrightarrow \quad \bar{A}x = \bar{b}, \quad \bar{A}_{B} = I \\
 \\
-\underbrace{A_B^{-1}A}_{A'}x=\underbrace{A_B^{-1}b}_{b'}
+\underbrace{A_B^{-1}A}_{\bar{A}}x = \underbrace{A_B^{-1}b}_{\bar{b}}
 \end{gather*}
 $$
 
-2. remove basis variables from the objective function
+2. remove basic variables from the objective function
 
 $$
 \begin{gather*}
-z = c^Tx \quad \Longrightarrow \quad z =\bar{c}^Tx  + \bar{z}, \quad \forall j \in B, c_{j} = 0 \land \bar{z}\text{ is a constant} \\
+z = c^Tx \quad \Longrightarrow \quad z =\bar{c}^Tx  + \bar{z}, \quad \bar{c}_{B} = 0 \land \bar{z}\text{ is a constant} \\
 \\
 y=(A_B^T)^{-1}c_B \\
 \\
-z=\underbrace{\left[c^{T}-y^{T}A\right]}_{\bar{c}^{T}}x+\underbrace{y^{T}b}_{\bar{z}}
+z=\underbrace{\left(c^{T}-y^{T}A\right)}_{\bar{c}^{T}}x+\underbrace{y^{T}b}_{\bar{z}}
 \end{gather*}
+$$
+
+$$
+\begin{align*}
+0^T = \bar{c}_{B}^T &= c_{B}^T-y^TA_{B} \\
+y^TA_{B} &= c_{B}^T \\
+A_{B}^T y&= c_{B} \\
+y &= (A_{B}^T)^{-1}c_{B}
+\end{align*}
+$$
+
+[Row reduction](/labyrinth/notes/math/ma1522/gaussian_elimination)
+TODO ^8cada7
+$$
+\begin{gather*}
+\begin{aligned}
+Ax &= b \\
+A_{B}x_{B} + A_{N}x_{N} &= b \\
+x_{B} + A_{B}^{-1}A_{N}x_{N} &= A_{B}^{-1}b \\
+\underbrace{ \begin{bmatrix} \underbrace{ I }_{ \bar{A}_{B} } & \underbrace{ A_{B}^{-1}A_{N} }_{ \bar{A} _{N} } \end{bmatrix} }_{ \bar{A} }\begin{bmatrix} x_{B} \\ x_{N} \end{bmatrix} &= A_{B}^{-1}b \\
+A_{B}^{-1}\underbrace{ \begin{bmatrix} A_{B} & A_{N} \end{bmatrix} }_{ A }\underbrace{ \begin{bmatrix} x_{B} \\ x_{N} \end{bmatrix} }_{ x } &= \underbrace{ A_{B}^{-1}b }_{ \bar{b} }
+\end{aligned} \\
+\\
+\left(\begin{array}{c|c} A_{B} & A_{N} & b \end{array}\right)\xrightarrow{RREF}\left(\begin{array}{c|c} I & \bar{A}_{N} & \bar{b} \end{array}\right)
+\end{gather*}
+$$
+
+$$
+\begin{gather*}
+\begin{aligned}
+z-c_B^Tx_B-c_N^Tx_N&=0\\
+A_Bx_B+A_Nx_N&=b \\
+\\
+\begin{bmatrix}
+1 & -c_{B}^T & -c_{B}^T \\
+0 & A_{B} & A_{N}
+\end{bmatrix}\begin{bmatrix}
+z \\
+x_{B} \\
+x_{N}
+\end{bmatrix}&= \begin{bmatrix}
+0 \\
+b
+\end{bmatrix}
+\end{aligned} \\
+\\
+z-\underbrace{(c_B^T-c_B^T)}_{0^T}x_B -\underbrace{\left(c_N^T-c_B^TA_B^{-1}A_N\right)}_{\bar c_N^T}x_N = \underbrace{c_B^TA_B^{-1}b}_{\bar z} \\ \\ z-\underbrace{ 0^T }_{ \bar{c}_{B}^T }x_B-\bar c_N^Tx_N=\bar z \\ c^Tx+\begin{bmatrix} 0^T & -\bar c_N^T \end{bmatrix}\begin{bmatrix} x_{B} \\ x_{N} \end{bmatrix}=\bar z \\ \begin{bmatrix} c_{B}^T & c_N^T \end{bmatrix}\begin{bmatrix} x_{B} \\ x_{N} \end{bmatrix}+\begin{bmatrix} 0^T & -\bar c_N^T \end{bmatrix}\begin{bmatrix} x_{B} \\ x_{N} \end{bmatrix}=\bar z \\
+\\
+\left(
+\begin{array}{c|c|c|c}
+1&-c_B^T&-c_N^T&0\\ \hline
+0&A_B&A_N&b
+\end{array}
+\right)
+\xrightarrow{\mathrm{RREF}}
+\left(
+\begin{array}{c|c|c|c}
+1&0^T&-\bar c_N^T&\bar z\\ \hline
+0&I&\bar A_N&\bar b
+\end{array}
+\right)
+\end{gather*}
+$$
+> this is the idea behind the [simplex tableau](/labyrinth/notes/math/co250/simplex_algorithm#Simplex_tableau)
+
+
+$$
+\left(\begin{array}{c|c} A_{B}^T & c_{B} \end{array}\right)\xrightarrow{RREF}\left(\begin{array}{c|c} I & y \end{array}\right) \\
+\\
+\left(\begin{array}{c|c} c_{B}^T \\ \hline A_{B} \end{array}\right)\xrightarrow{RREF}\left(\begin{array}{c|c} y^T \\ \hline I \end{array}\right)
 $$
 
 ### Application
@@ -208,16 +321,6 @@ B=\{1,2,3\} \qquad A_{B} = \begin{pmatrix} \vert & \vert & \vert \\ a_{1} & a_{2
 \\
 B=\{1,3,4\} \qquad A_{B} = \begin{pmatrix} \vert & \vert & \vert \\ a_{1} & a_{3} & a_{4}  \\ \vert  & \vert & \vert \end{pmatrix}
 \end{gather*}
-$$
-
-Working to derive the objectvie function rewrite step
-$$
-\begin{align*}
-0^T = \bar{c}_{B}^T &= c_{B}^T-y^TA_{B} \\
-y^TA_{B} &= c_{B}^T \\
-A_{B}^T y&= c_{B} \\
-y &= (A_{B}^T)^{-1}c_{B}
-\end{align*}
 $$
 
 ### Extra
